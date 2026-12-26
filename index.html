@@ -92,8 +92,8 @@ input.ans{height:42px}textarea.ans{height:84px}
     </section>
 
     <section class="step" data-side="night" hidden>
-      <label class="ask" for="surprise">What turned out better than you expected?</label>
-      <textarea class="ans" id="surprise" maxlength="105" enterkeyhint="next" placeholder="A plan, a risk, a person, a move"></textarea>
+      <label class="ask" for="energy">What gave you energy this year?</label>
+      <textarea class="ans" id="energy" maxlength="105" enterkeyhint="next" placeholder="People, places, work, habits"></textarea>
     </section>
 
     <section class="step" data-side="night" hidden>
@@ -108,8 +108,8 @@ input.ans{height:42px}textarea.ans{height:84px}
     </section>
 
     <section class="step" data-side="night" hidden>
-      <label class="ask" for="grateful">Who made your year better, and how?</label>
-      <textarea class="ans" id="grateful" maxlength="105" enterkeyhint="next" placeholder="A name, and what they did"></textarea>
+      <label class="ask" for="mattered">What mattered most to you this year?</label>
+      <textarea class="ans" id="mattered" maxlength="105" enterkeyhint="next" placeholder="When you look back, what counted"></textarea>
     </section>
 
     <section class="step" data-side="night" hidden>
@@ -118,8 +118,8 @@ input.ans{height:42px}textarea.ans{height:84px}
     </section>
 
     <section class="step" data-side="dawn" hidden>
-      <label class="ask" for="excited">What are you looking forward to most in <span data-y="1">2027</span>?</label>
-      <textarea class="ans" id="excited" maxlength="105" enterkeyhint="next" placeholder="A trip, a person, a plan"></textarea>
+      <label class="ask" for="about">What do you want <span data-y="1">2027</span> to be about?</label>
+      <textarea class="ans" id="about" maxlength="105" enterkeyhint="next" placeholder="A theme, a focus, a way of living"></textarea>
     </section>
 
     <section class="step" data-side="dawn" hidden>
@@ -184,7 +184,7 @@ input.ans{height:42px}textarea.ans{height:84px}
 <script>
 const LINK = 'https://reflectandproject.app';
 const $ = id => document.getElementById(id);
-const IDS = ['chapter','surprise','win1','win2','win3','grateful','taught','excited','more','dream','word','name'];
+const IDS = ['chapter','energy','win1','win2','win3','mattered','taught','about','more','dream','word','name'];
 const now = new Date();
 const Y0 = now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1, Y1 = Y0 + 1;
 document.querySelectorAll('[data-y]').forEach(e => { e.textContent = e.dataset.y === '0' ? Y0 : Y1; });
@@ -328,9 +328,9 @@ function draw() {
 
   let y = 250;
   y = block(ctx, y, 'If this year were a chapter, I’d call it', val('chapter'), 1, true);
-  y = block(ctx, y, 'What turned out better than I expected', val('surprise'), 2, true);
+  y = block(ctx, y, 'What gave me energy', val('energy'), 2, true);
   y = block(ctx, y, 'Three wins I want to remember', [val('win1'), val('win2'), val('win3')], 3, true);
-  y = block(ctx, y, 'Who made my year better, and how', val('grateful'), 2, true);
+  y = block(ctx, y, 'What mattered most to me', val('mattered'), 2, true);
   y = block(ctx, y, 'What I know now that I didn’t in January', val('taught'), 2, true);
 
   /* The sun on the seam */
@@ -355,7 +355,7 @@ function draw() {
   ctx.fillText('project', X + nw + 14, SEAM + 172);
 
   y = SEAM + 232;
-  y = block(ctx, y, 'What I’m looking forward to most', val('excited'), 2, false);
+  y = block(ctx, y, `What I want ${Y1} to be about`, val('about'), 2, false);
   y = block(ctx, y, 'What I want to make more room for', val('more'), 1, false);
   y = block(ctx, y, 'If the next five years go well', val('dream'), 2, false);
 
